@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #06101F;
+  --color-navy-900: #0A1628;
+  --color-navy-800: #112240;
+  --color-navy-700: #1B365D;
+  --color-navy-600: #274A7A;
+  --color-gold-600: #9A7B3E;
+  --color-gold-500: #C5A059;
+  --color-gold-400: #D9B872;
+  --color-gold-200: #EFE2C0;
+  --color-gold-100: #F8F3E6;
+  --color-ivory-50: #FCFBFA;
+  --color-ivory-100: #F7F5F0;
+  --color-ivory-200: #EAE5DA;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FCFBFA;
+    color: #0A1628;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Subtle 8-pointed Turkic star architectural pattern */
+.bg-turkic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.09' stroke-width='0.8'%3E%3Crect x='26' y='26' width='28' height='28'/%3E%3Crect x='26' y='26' width='28' height='28' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-turkic-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230A1628' stroke-opacity='0.04' stroke-width='0.8'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.map-pin-pulse {
+  animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Printable Certificate mode */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
