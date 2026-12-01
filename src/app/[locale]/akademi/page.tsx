@@ -75,7 +75,7 @@ export default async function AcademyPage({
       <PageHero
         eyebrow={dict.brand.acronym}
         title={dict.nav.academy}
-        subtitle="Online, yüz yüze ve hibrit sertifikalı eğitim programları, eğitmen profilleri, katılımcı hesapları ve QR kodlu sertifika doğrulama sistemi."
+        subtitle={dict.pages.academySubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.academy, url: `/${locale}/akademi` },
@@ -193,7 +193,7 @@ export default async function AcademyPage({
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-gold-600" />
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-navy-950">
-              Eğitmen ve Akademisyen Profilleri
+              {dict.pages.academyInstructorsTitle}
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

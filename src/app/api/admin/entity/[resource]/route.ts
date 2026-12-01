@@ -35,13 +35,13 @@ function toLocalizedJson(input: unknown): string {
       const parsed = JSON.parse(input);
       if (typeof parsed === "object" && parsed !== null) return JSON.stringify(parsed);
     } catch {
-      return JSON.stringify({ tr: input, az: input, en: input, ru: input });
+      return JSON.stringify({ tr: input, az: "", en: "", ru: "", kk: "", uz: "" });
     }
   }
   if (typeof input === "object" && input !== null) {
     return JSON.stringify(input);
   }
-  return JSON.stringify({ tr: "", az: "", en: "", ru: "" });
+  return JSON.stringify({ tr: "", az: "", en: "", ru: "", kk: "", uz: "" });
 }
 
 function toJsonString(input: unknown, fallback = "[]"): string {
@@ -198,6 +198,7 @@ export async function POST(
             projectSlug: body.projectSlug || null,
             seoTitleJson: toLocalizedJson(body.seoTitle ?? body.title ?? body.titleJson),
             seoDescJson: toLocalizedJson(body.seoDesc ?? body.excerpt ?? body.excerptJson),
+            translationStatusJson: toJsonString(body.translationStatus ?? body.translationStatusJson, "{}"),
           },
         });
         break;
@@ -220,6 +221,7 @@ export async function POST(
             endDate: body.endDate || null,
             imageUrl: body.imageUrl || "/images/hero-turkic-world.jpg",
             reportPdfUrl: body.reportPdfUrl || null,
+            translationStatusJson: toJsonString(body.translationStatus ?? body.translationStatusJson, "{}"),
             isFeatured: body.isFeatured ?? false,
             isDemo: body.isDemo ?? false,
           },
@@ -246,6 +248,7 @@ export async function POST(
             galleryJson: toJsonString(body.gallery ?? body.galleryJson, "[]"),
             reportPdfUrl: body.reportPdfUrl || null,
             countrySlug: body.countrySlug || null,
+            translationStatusJson: toJsonString(body.translationStatus ?? body.translationStatusJson, "{}"),
             isFeatured: body.isFeatured ?? false,
             isDemo: body.isDemo ?? false,
           },
@@ -520,6 +523,10 @@ export async function PUT(
               body.seoDesc !== undefined || body.seoDescJson !== undefined
                 ? toLocalizedJson(body.seoDesc ?? body.seoDescJson)
                 : undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined || body.translationStatusJson !== undefined
+                ? toJsonString(body.translationStatus ?? body.translationStatusJson, "{}")
+                : undefined,
             isDemo: body.isDemo ?? undefined,
           },
         });
@@ -539,6 +546,10 @@ export async function PUT(
             isDemo: body.isDemo ?? undefined,
             seoTitleJson: body.seoTitle ? toLocalizedJson(body.seoTitle) : undefined,
             seoDescJson: body.seoDesc ? toLocalizedJson(body.seoDesc) : undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
           },
         });
         break;
@@ -554,6 +565,10 @@ export async function PUT(
             endDate: body.endDate ?? undefined,
             imageUrl: body.imageUrl ?? undefined,
             reportPdfUrl: body.reportPdfUrl ?? undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isFeatured: body.isFeatured ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -573,6 +588,10 @@ export async function PUT(
             registrationOpen: body.registrationOpen ?? undefined,
             imageUrl: body.imageUrl ?? undefined,
             reportPdfUrl: body.reportPdfUrl ?? undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isFeatured: body.isFeatured ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -593,6 +612,10 @@ export async function PUT(
               body.universitiesJson !== undefined
                 ? toJsonString(body.universitiesJson, "[]")
                 : undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isVerified: body.isVerified ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -608,6 +631,10 @@ export async function PUT(
             startDate: body.startDate ?? undefined,
             endDate: body.endDate ?? undefined,
             capacity: body.capacity ? Number(body.capacity) : undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isPublished: body.isPublished ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -633,6 +660,10 @@ export async function PUT(
             authors: body.authors ?? undefined,
             publishYear: body.publishYear ? Number(body.publishYear) : undefined,
             pdfUrl: body.pdfUrl ?? undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isFeatured: body.isFeatured ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -648,6 +679,10 @@ export async function PUT(
             detailsJson: body.details || body.detailsJson ? toLocalizedJson(body.details ?? body.detailsJson) : undefined,
             deadline: body.deadline ?? undefined,
             verifiedByAuthority: body.verifiedByAuthority ?? undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isPublished: body.isPublished ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },
@@ -662,6 +697,10 @@ export async function PUT(
             country: body.country ?? undefined,
             descriptionJson: body.description || body.descriptionJson ? toLocalizedJson(body.description ?? body.descriptionJson) : undefined,
             protocolTitleJson: body.protocolTitle || body.protocolTitleJson ? toLocalizedJson(body.protocolTitle ?? body.protocolTitleJson) : undefined,
+            translationStatusJson:
+              body.translationStatus !== undefined
+                ? toJsonString(body.translationStatus, "{}")
+                : undefined,
             isVerified: body.isVerified ?? undefined,
             isDemo: body.isDemo ?? undefined,
           },

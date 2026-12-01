@@ -64,7 +64,7 @@ export default async function ProjectsPage({
       <PageHero
         eyebrow={dict.home.projectsEyebrow}
         title={dict.nav.projects}
-        subtitle="Türk dünyasında aktif, tamamlanmış ve planlanan ulusal ve uluslararası eğitim projeleri."
+        subtitle={dict.pages.projectsSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.projects, url: `/${locale}/projeler` },

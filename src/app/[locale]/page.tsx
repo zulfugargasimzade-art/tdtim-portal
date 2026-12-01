@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import {
+  formatDateByLocale,
   getDictionary,
   parseLocalized,
   resolveLocale,
@@ -103,41 +104,41 @@ export default async function HomePage({
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-8 space-y-7 animate-fade-up">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-semibold tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-                <span>{dict.hero.eyebrow}</span>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-24 lg:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-8 space-y-6 sm:space-y-7 animate-fade-up min-w-0">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] sm:text-xs font-semibold tracking-wider max-w-full">
+                <Sparkles className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+                <span className="truncate">{dict.hero.eyebrow}</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] text-white">
+              <h1 className="font-serif text-[clamp(1.85rem,5.2vw,3.45rem)] font-bold leading-[1.2] pb-1 text-white">
                 {dict.hero.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-ivory-200/85 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-lg text-ivory-200/85 max-w-2xl leading-relaxed">
                 {dict.hero.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <Link
                   href={`/${locale}/akademi`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition-all text-center"
                 >
                   <span>{dict.hero.primaryCta}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
                 <Link
                   href={`/${locale}/iletisim`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/25 backdrop-blur-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/25 backdrop-blur-sm transition-all text-center"
                 >
                   <span>{dict.hero.secondaryCta}</span>
                 </Link>
                 <Link
                   href={`/${locale}/sertifika-dogrulama`}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-navy-900/80 hover:bg-navy-800 text-gold-300 font-semibold text-sm border border-gold-500/35 transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy-900/80 hover:bg-navy-800 text-gold-300 font-semibold text-sm border border-gold-500/35 transition-all text-center"
                 >
-                  <ShieldCheck className="w-4 h-4 text-gold-400" />
+                  <ShieldCheck className="w-4 h-4 text-gold-400 shrink-0" />
                   <span>{dict.hero.verifyCta}</span>
                 </Link>
               </div>
@@ -158,7 +159,7 @@ export default async function HomePage({
                     {dict.brand.fullName}
                   </p>
                   <p className="text-xs text-gold-400 uppercase tracking-widest font-semibold">
-                    TR · AZ · EN · RU
+                    TR · AZ · EN · RU · KK · UZ
                   </p>
                 </div>
                 <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-3 text-left text-xs">
@@ -174,7 +175,7 @@ export default async function HomePage({
                     className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
                   >
                     <p className="font-semibold text-gold-400">{dict.nav.turkicWorld}</p>
-                    <p className="text-ivory-200/70 text-[11px]">8 Ülke & Bölge</p>
+                    <p className="text-ivory-200/70 text-[11px]">{dict.brand.countriesCountLabel}</p>
                   </Link>
                 </div>
               </div>
@@ -255,8 +256,8 @@ export default async function HomePage({
                 <p className="text-xs font-bold uppercase tracking-widest text-gold-400">
                   {dict.brand.acronym} · {dict.corporateLinks["temel-degerlerimiz"]}
                 </p>
-                <p className="font-serif text-lg font-semibold mt-1">
-                  Bilimsel Tarafsızlık · Ortak Miras · Uluslararası Akreditasyon
+                <p className="font-serif text-base sm:text-lg font-semibold mt-1 leading-snug">
+                  {dict.brand.valuesBannerLine}
                 </p>
               </div>
             </div>
@@ -470,7 +471,7 @@ export default async function HomePage({
                       {ev.startDate}
                     </span>
                     <span className="text-gold-600 font-semibold uppercase tracking-wider text-[11px]">
-                      {ev.type}
+                      {dict.categories.events[ev.type] || ev.type}
                     </span>
                   </div>
                   <h3 className="font-serif text-xl font-bold text-navy-950 leading-snug">
@@ -529,14 +530,14 @@ export default async function HomePage({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-950/85 text-gold-400 text-[10px] font-bold tracking-wider">
-                    {item.category}
+                    {dict.categories.news[item.category] || item.category}
                   </span>
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-xs text-navy-600">
                       <Newspaper className="w-3.5 h-3.5 text-gold-600" />
-                      <span>{new Date(item.publishedAt).toLocaleDateString("tr-TR")}</span>
+                      <span>{formatDateByLocale(item.publishedAt, locale)}</span>
                     </div>
                     <h3 className="font-serif text-lg font-bold text-navy-950 group-hover:text-gold-600 transition-colors leading-snug">
                       {parseLocalized(item.titleJson, locale)}
@@ -583,7 +584,7 @@ export default async function HomePage({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold border border-gold-200">
-                        {pub.type} · {pub.publishYear}
+                        {dict.categories.publications[pub.type] || pub.type} · {pub.publishYear}
                       </span>
                     </div>
                     <h3 className="font-serif text-lg font-bold text-navy-950 leading-snug">
@@ -642,7 +643,7 @@ export default async function HomePage({
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[10px] font-bold">
-                        {y.category}
+                        {dict.categories.youth[y.category] || y.category}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
                         <CheckCircle2 className="w-3.5 h-3.5" />

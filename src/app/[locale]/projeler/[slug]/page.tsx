@@ -73,8 +73,6 @@ export default async function ProjectDetailPage({
         }`}
         title={title}
         subtitle={parseLocalized(project.summaryJson, locale)}
-        isDemo={project.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.projects, url: `/${locale}/projeler` },
@@ -92,9 +90,9 @@ export default async function ProjectDetailPage({
             />
           </div>
 
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 sm:p-9 space-y-4 shadow-sm">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-9 space-y-4 shadow-sm">
             <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Proje Açıklaması
+              {dict.pages.projectDescriptionTitle}
             </h2>
             {parseLocalized(project.descriptionJson, locale)
               .split("\n\n")
@@ -106,9 +104,9 @@ export default async function ProjectDetailPage({
           </div>
 
           {objectives.length > 0 && (
-            <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+            <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
               <h2 className="font-serif text-2xl font-bold text-navy-950">
-                Amaç ve Hedefler
+                {dict.pages.projectObjectivesTitle}
               </h2>
               <ul className="space-y-3">
                 {objectives.map((obj, idx) => (
@@ -125,10 +123,10 @@ export default async function ProjectDetailPage({
           )}
 
           {relatedNews.length > 0 && (
-            <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+            <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
               <h2 className="font-serif text-xl font-bold text-navy-950 flex items-center gap-2">
                 <Newspaper className="w-5 h-5 text-gold-600" />
-                <span>Proje Haberleri</span>
+                <span>{dict.pages.projectNewsTitle}</span>
               </h2>
               <div className="space-y-3">
                 {relatedNews.map((n) => (
@@ -151,24 +149,24 @@ export default async function ProjectDetailPage({
         </div>
 
         <aside className="lg:col-span-4 space-y-6">
-          <div className="rounded-2xl bg-navy-950 text-white p-7 border border-gold-500/35 space-y-5">
+          <div className="rounded-2xl bg-navy-950 text-white p-6 sm:p-7 border border-gold-500/35 space-y-5">
             <h3 className="font-serif text-xl font-bold text-gold-400">
-              Proje Künyesi
+              {dict.pages.projectMetaTitle}
             </h3>
             <div className="space-y-4 text-sm">
               <div>
                 <p className="text-xs text-ivory-200/60 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Başlangıç — Bitiş</span>
+                  <span>{dict.pages.projectDatesLabel}</span>
                 </p>
                 <p className="font-semibold mt-1">
-                  {project.startDate || "TBA"} — {project.endDate || "Devam Ediyor"}
+                  {project.startDate || "2026"} — {project.endDate || dict.pages.projectOngoing}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-ivory-200/60 flex items-center gap-1.5">
                   <Handshake className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Proje Ortakları</span>
+                  <span>{dict.pages.projectPartnersLabel}</span>
                 </p>
                 <ul className="mt-1.5 space-y-1 text-xs text-ivory-100">
                   {partners.map((pt) => (
@@ -179,7 +177,7 @@ export default async function ProjectDetailPage({
               <div>
                 <p className="text-xs text-ivory-200/60 flex items-center gap-1.5">
                   <Globe2 className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Proje Ülkeleri</span>
+                  <span>{dict.pages.projectCountriesLabel}</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {countries.map((c) => (
@@ -200,11 +198,9 @@ export default async function ProjectDetailPage({
             <div className="rounded-2xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-navy-950">
                 <FileText className="w-5 h-5 text-gold-600" />
-                <span>Sonuç ve Raporlar</span>
+                <span>{dict.pages.projectReportsTitle}</span>
               </div>
-              <p className="text-xs text-navy-600">
-                Proje çerçeve raporu ve değerlendirme dokümanını görüntüleyin veya indirin.
-              </p>
+              <p className="text-xs text-navy-600">{dict.pages.projectReportsDesc}</p>
               <PdfActionButtons
                 pdfUrl={project.reportPdfUrl}
                 title={title}

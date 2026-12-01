@@ -27,18 +27,11 @@ export async function generateMetadata({
     locale,
     path: "/yayinlar",
     title: `${dict.nav.publications} — ${dict.brand.acronym}`,
-    description: "Kitaplar, akademik makaleler, araştırma raporları, dergiler ve kongre bildirileri PDF arşivi.",
+    description: dict.pages.publicationsSubtitle,
   });
 }
 
-const PUB_TYPES = [
-  { key: "", label: "Tümü" },
-  { key: "BOOK", label: "Kitaplar" },
-  { key: "ARTICLE", label: "Akademik Makaleler" },
-  { key: "REPORT", label: "Araştırma Raporları" },
-  { key: "JOURNAL", label: "Dergiler" },
-  { key: "PROCEEDINGS", label: "Kongre Bildirileri" },
-];
+const PUB_TYPE_KEYS = ["", "BOOK", "ARTICLE", "REPORT", "JOURNAL", "PROCEEDINGS"];
 
 export default async function PublicationsPage({
   params,
@@ -62,28 +55,31 @@ export default async function PublicationsPage({
       <PageHero
         eyebrow={dict.home.publicationsEyebrow}
         title={dict.nav.publications}
-        subtitle="Kitaplar, hakemli makaleler, araştırma raporları, akademik dergiler ve uluslararası kongre bildiri kitapları — PDF önizleme ve indirme desteği."
+        subtitle={dict.pages.publicationsSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.publications, url: `/${locale}/yayinlar` },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
         <div className="flex flex-wrap gap-2">
-          {PUB_TYPES.map((t) => {
-            const active = (type || "") === t.key;
+          {PUB_TYPE_KEYS.map((key) => {
+            const active = (type || "") === key;
+            const label = key
+              ? dict.categories.publications[key] || key
+              : dict.common.all;
             return (
               <Link
-                key={t.key || "all"}
-                href={t.key ? `/${locale}/yayinlar?type=${t.key}` : `/${locale}/yayinlar`}
+                key={key || "all"}
+                href={key ? `/${locale}/yayinlar?type=${key}` : `/${locale}/yayinlar`}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                   active
                     ? "bg-navy-900 text-gold-400"
                     : "bg-white text-navy-800 border border-ivory-200 hover:bg-ivory-100"
                 }`}
               >
-                {t.label}
+                {label}
               </Link>
             );
           })}
@@ -95,7 +91,7 @@ export default async function PublicationsPage({
             return (
               <div
                 key={pub.id}
-                className="rounded-2xl bg-white border border-ivory-200 p-6 shadow-sm flex flex-col sm:flex-row gap-5"
+                className="rounded-2xl bg-white border border-ivory-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row gap-5"
               >
                 <div className="w-full sm:w-32 h-44 rounded-xl overflow-hidden bg-navy-900 shrink-0 border border-gold-500/30">
                   <img
@@ -104,12 +100,12 @@ export default async function PublicationsPage({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="flex-1 flex flex-col justify-between space-y-4">
+                <div className="flex-1 flex flex-col justify-between space-y-4 min-w-0">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 font-bold">
                         <BookOpen className="w-3 h-3" />
-                        {pub.type} · {pub.publishYear}
+                        {dict.categories.publications[pub.type] || pub.type} · {pub.publishYear}
                       </span>
                     </div>
                     <h2 className="font-serif text-lg font-bold text-navy-950 leading-snug">

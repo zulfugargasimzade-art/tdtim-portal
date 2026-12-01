@@ -29,7 +29,16 @@ import {
   ExternalLink,
   XCircle,
 } from "lucide-react";
-import { parseLocalized, parseLocalizedMap, type Locale } from "@/lib/i18n";
+import {
+  LOCALES,
+  LOCALE_META,
+  TRANSLATION_STATUSES,
+  parseJsonSafe,
+  parseLocalized,
+  parseLocalizedMap,
+  type Locale,
+  type TranslationStatus,
+} from "@/lib/i18n";
 
 interface AdminUser {
   id: string;
@@ -117,13 +126,30 @@ const NAV_META: { id: AdminTab; label: string; icon: React.ComponentType<{ class
   { id: "gallery", label: "Galeri Yönetimi", icon: ImageIcon },
   { id: "applications", label: "Başvuru & Üyelik", icon: ClipboardList },
   { id: "messages", label: "İletişim Mesajları", icon: Mail },
-  { id: "settings", label: "Menü & SEO Ayarları", icon: Settings },
+  { id: "settings", label: "Menü, SEO ve Dil Standartları", icon: Settings },
   { id: "users", label: "Kullanıcı & Yetki", icon: Shield },
   { id: "audit", label: "İşlem Kayıtları", icon: FileText },
 ];
 
 type LocalizedInput = Record<Locale, string>;
-const EMPTY_LOC: LocalizedInput = { tr: "", az: "", en: "", ru: "" };
+const EMPTY_LOC: LocalizedInput = { tr: "", az: "", en: "", ru: "", kk: "", uz: "" };
+
+const STATUS_LABELS_TR: Record<TranslationStatus, string> = {
+  DRAFT: "Taslak",
+  PENDING_TRANSLATION: "Çeviri Bekliyor",
+  TRANSLATED: "Çeviri Tamamlandı",
+  IN_REVIEW: "İncelemede",
+  PUBLISHED: "Yayında",
+};
+
+const EMPTY_TRANS_STATUS: Record<Locale, TranslationStatus> = {
+  tr: "PUBLISHED",
+  az: "PENDING_TRANSLATION",
+  en: "PENDING_TRANSLATION",
+  ru: "PENDING_TRANSLATION",
+  kk: "PENDING_TRANSLATION",
+  uz: "PENDING_TRANSLATION",
+};
 
 function MultiLangField({
   label,
@@ -139,23 +165,32 @@ function MultiLangField({
   const [lang, setLang] = useState<Locale>("tr");
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
         <label className="text-xs font-bold text-navy-800">{label}</label>
-        <div className="flex gap-1">
-          {(["tr", "az", "en", "ru"] as Locale[]).map((l) => (
-            <button
-              key={l}
-              type="button"
-              onClick={() => setLang(l)}
-              className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                lang === l
-                  ? "bg-navy-900 text-gold-400"
-                  : "bg-ivory-100 text-navy-600 hover:bg-ivory-200"
-              }`}
-            >
-              {l}
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-1">
+          {LOCALES.map((l) => {
+            const filled = Boolean(value[l]?.trim());
+            return (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setLang(l)}
+                title={LOCALE_META[l].nativeName}
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                  lang === l
+                    ? "bg-navy-900 text-gold-400"
+                    : "bg-ivory-100 text-navy-600 hover:bg-ivory-200"
+                }`}
+              >
+                <span>{l}</span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    filled ? "bg-emerald-500" : "bg-amber-400"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
       {multiline ? (
@@ -164,7 +199,7 @@ function MultiLangField({
           value={value[lang]}
           onChange={(e) => onChange({ ...value, [lang]: e.target.value })}
           className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-ivory-50 text-xs"
-          placeholder={`${label} (${lang.toUpperCase()})`}
+          placeholder={`${label} (${LOCALE_META[lang].nativeName})`}
         />
       ) : (
         <input
@@ -172,7 +207,7 @@ function MultiLangField({
           value={value[lang]}
           onChange={(e) => onChange({ ...value, [lang]: e.target.value })}
           className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-ivory-50 text-xs"
-          placeholder={`${label} (${lang.toUpperCase()})`}
+          placeholder={`${label} (${LOCALE_META[lang].nativeName})`}
         />
       )}
     </div>
@@ -193,6 +228,12 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
   const [titleLoc, setTitleLoc] = useState<LocalizedInput>({ ...EMPTY_LOC });
   const [subLoc, setSubLoc] = useState<LocalizedInput>({ ...EMPTY_LOC });
   const [bodyLoc, setBodyLoc] = useState<LocalizedInput>({ ...EMPTY_LOC });
+  const [transStatus, setTransStatus] = useState<Record<Locale, TranslationStatus>>({
+    ...EMPTY_TRANS_STATUS,
+  });
+  const [kkScript, setKkScript] = useState<"cyrillic" | "latin">("cyrillic");
+  const [uzScript, setUzScript] = useState<"latin" | "cyrillic">("latin");
+  const [requireEditorReview, setRequireEditorReview] = useState(true);
   const [extra1, setExtra1] = useState("");
   const [extra2, setExtra2] = useState("");
   const [extra3, setExtra3] = useState("");
@@ -205,6 +246,7 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
     setTitleLoc({ ...EMPTY_LOC });
     setSubLoc({ ...EMPTY_LOC });
     setBodyLoc({ ...EMPTY_LOC });
+    setTransStatus({ ...EMPTY_TRANS_STATUS });
     setExtra1("");
     setExtra2("");
     setExtra3("");
@@ -299,6 +341,7 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           title: titleLoc,
           subtitle: subLoc,
           content: bodyLoc,
+          translationStatus: transStatus,
           isDemo: false,
         };
         break;
@@ -311,6 +354,7 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           content: bodyLoc,
           authorName: extra2 || user.fullName,
           imageUrl: fileUrl || "/images/hero-turkic-world.jpg",
+          translationStatus: transStatus,
           isDemo: false,
         };
         break;
@@ -324,6 +368,7 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           startDate: extra2 || "2026-01-01",
           endDate: extra3 || "2027-12-31",
           reportPdfUrl: fileUrl || null,
+          translationStatus: transStatus,
           isDemo: false,
         };
         break;
@@ -334,9 +379,10 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           title: titleLoc,
           summary: subLoc,
           description: bodyLoc,
-          location: { tr: extra2 || "Bakü / Hibrit", az: extra2, en: extra2, ru: extra2 },
+          location: { tr: extra2 || "Bakü / Hibrit", az: extra2, en: extra2, ru: extra2, kk: extra2, uz: extra2 },
           startDate: extra3 || "2027-06-15",
           reportPdfUrl: fileUrl || null,
+          translationStatus: transStatus,
           isDemo: false,
         };
         break;
@@ -347,7 +393,8 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           name: titleLoc,
           capital: subLoc,
           intro: bodyLoc,
-          educationSystem: { tr: extra2, az: extra2, en: extra2, ru: extra2 },
+          educationSystem: { tr: extra2, az: extra2, en: extra2, ru: extra2, kk: extra2, uz: extra2 },
+          translationStatus: transStatus,
           isVerified: true,
           isDemo: false,
         };
@@ -362,6 +409,7 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
           endDate: extra3 || "2027-05-01",
           capacity: Number(extra4) || 60,
           imageUrl: fileUrl || "/images/academy-symposium.jpg",
+          translationStatus: transStatus,
           isDemo: false,
         };
         break;
@@ -442,10 +490,21 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
         };
         break;
       case "settings":
-        payload = {
-          key: extra1 || "seo",
-          value: JSON.parse(extra2 || "{}"),
-        };
+        payload =
+          extra1 === "language_standards"
+            ? {
+                key: "language_standards",
+                value: {
+                  kazakhScript: kkScript,
+                  uzbekScript: uzScript,
+                  requireEditorReviewForAutoTranslation: requireEditorReview,
+                  supportedLocales: LOCALES,
+                },
+              }
+            : {
+                key: extra1 || "seo",
+                value: JSON.parse(extra2 || "{}"),
+              };
         break;
       default:
         return;
@@ -737,9 +796,9 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
               )}
 
               {activeTab === "settings" && (
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <select
-                    value={extra1 || "seo"}
+                    value={extra1 || "language_standards"}
                     onChange={(e) => {
                       setExtra1(e.target.value);
                       const found = items.find((i) => i.key === e.target.value);
@@ -747,17 +806,61 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
                     }}
                     className="px-3 py-2 rounded-lg border border-ivory-200 bg-ivory-50 text-xs font-bold"
                   >
+                    <option value="language_standards">
+                      Kazakça ve Özbekçe Alfabe & Çeviri İş Akışı Standartları
+                    </option>
                     <option value="general">Genel & İletişim Ayarları</option>
                     <option value="seo">SEO & Search Console Ayarları</option>
                     <option value="navigation">Menü Yapılandırması</option>
                   </select>
-                  <textarea
-                    rows={6}
-                    value={extra2}
-                    onChange={(e) => setExtra2(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-ivory-50 text-xs font-mono"
-                    placeholder='{"defaultTitleTr": "TDTİM"}'
-                  />
+
+                  {(extra1 || "language_standards") === "language_standards" ? (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-ivory-50 border border-ivory-200">
+                      <div className="space-y-1">
+                        <label className="block text-xs font-bold text-navy-900">
+                          Kazakça (KK) Yazım / Alfabe Standardı
+                        </label>
+                        <select
+                          value={kkScript}
+                          onChange={(e) => setKkScript(e.target.value as "cyrillic" | "latin")}
+                          className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-white text-xs"
+                        >
+                          <option value="cyrillic">Kiril — Қазақша (Resmi Unicode Standart)</option>
+                          <option value="latin">Latin — Qazaqşa</option>
+                        </select>
+                      </div>
+                      <div className="space-y-1">
+                        <label className="block text-xs font-bold text-navy-900">
+                          Özbekçe (UZ) Yazım / Alfabe Standardı
+                        </label>
+                        <select
+                          value={uzScript}
+                          onChange={(e) => setUzScript(e.target.value as "latin" | "cyrillic")}
+                          className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-white text-xs"
+                        >
+                          <option value="latin">Latin — Oʻzbekcha (Resmi Unicode Standart)</option>
+                          <option value="cyrillic">Kiril — Ўзбекча</option>
+                        </select>
+                      </div>
+                      <label className="flex items-center gap-2 text-xs font-semibold text-navy-800 pt-4 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={requireEditorReview}
+                          onChange={(e) => setRequireEditorReview(e.target.checked)}
+                          className="accent-gold-500"
+                        />
+                        <span>Otomatik çeviriler yayın öncesi editör onayına sunulsun</span>
+                      </label>
+                    </div>
+                  ) : (
+                    <textarea
+                      rows={6}
+                      value={extra2}
+                      onChange={(e) => setExtra2(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-ivory-200 bg-ivory-50 text-xs font-mono"
+                      placeholder='{"defaultTitleTr": "TDTİM"}'
+                    />
+                  )}
                 </div>
               )}
 
@@ -987,22 +1090,54 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <MultiLangField
-                      label="Başlık / Ad (4 Dil)"
+                      label="Başlık / Ad (6 Dil: TR, AZ, EN, RU, KK, UZ)"
                       value={titleLoc}
                       onChange={setTitleLoc}
                     />
                     <MultiLangField
-                      label="Özet / Alt Başlık / Protokol (4 Dil)"
+                      label="Özet / Alt Başlık / Protokol (6 Dil)"
                       value={subLoc}
                       onChange={setSubLoc}
                     />
                   </div>
                   <MultiLangField
-                    label="Detaylı İçerik / Açıklama (4 Dil)"
+                    label="Detaylı İçerik / Açıklama (6 Dil)"
                     value={bodyLoc}
                     onChange={setBodyLoc}
                     multiline
                   />
+
+                  {/* 6-Language Translation Workflow Status Bar */}
+                  <div className="p-3.5 rounded-xl bg-ivory-50 border border-ivory-200 space-y-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-gold-600">
+                      Dil Bazlı Çeviri İş Akışı Durumu
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                      {LOCALES.map((loc) => (
+                        <div key={loc} className="space-y-1">
+                          <span className="block text-[10px] font-bold text-navy-800 uppercase">
+                            {LOCALE_META[loc].nativeName} ({loc.toUpperCase()})
+                          </span>
+                          <select
+                            value={transStatus[loc]}
+                            onChange={(e) =>
+                              setTransStatus({
+                                ...transStatus,
+                                [loc]: e.target.value as TranslationStatus,
+                              })
+                            }
+                            className="w-full px-2 py-1.5 rounded-lg border border-ivory-200 bg-white text-[11px]"
+                          >
+                            {TRANSLATION_STATUSES.map((st) => (
+                              <option key={st} value={st}>
+                                {STATUS_LABELS_TR[st]}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Secure File Upload (PDF / Image) */}
                   <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -1100,11 +1235,52 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
                         {item.message ? ` — ${String(item.message).slice(0, 120)}` : ""}
                         {item.details ? ` — ${String(item.details)}` : ""}
                       </p>
+                      {/* 6-language completion chips */}
+                      {(typeof item.titleJson === "string" || typeof item.nameJson === "string") && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {LOCALES.map((loc) => {
+                            const map = parseLocalizedMap(
+                              String(item.titleJson || item.nameJson || "")
+                            );
+                            const statuses = parseJsonSafe<Partial<Record<Locale, TranslationStatus>>>(
+                              typeof item.translationStatusJson === "string"
+                                ? item.translationStatusJson
+                                : "{}",
+                              {}
+                            );
+                            const hasText = Boolean(map[loc]?.trim());
+                            const st = statuses[loc];
+                            return (
+                              <span
+                                key={loc}
+                                title={st ? STATUS_LABELS_TR[st] : hasText ? "Yayında" : "Çeviri Bekliyor"}
+                                className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase ${
+                                  hasText
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : "bg-amber-100 text-amber-800"
+                                }`}
+                              >
+                                {loc} {hasText ? "✓" : "…"}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {/* Edit button for Corporate & Countries */}
-                      {(activeTab === "corporate" || activeTab === "countries") && (
+                      {/* Edit button for all multilingual content modules */}
+                      {[
+                        "corporate",
+                        "countries",
+                        "news",
+                        "projects",
+                        "events",
+                        "programs",
+                        "publications",
+                        "youth",
+                        "partners",
+                      ].includes(activeTab) && (
                         <button
                           type="button"
                           onClick={() => {
@@ -1116,14 +1292,44 @@ export function AdminDashboard({ user }: { user: AdminUser }) {
                             );
                             setSubLoc(
                               parseLocalizedMap(
-                                String(item.subtitleJson || item.capitalJson || "")
+                                String(
+                                  item.subtitleJson ||
+                                    item.capitalJson ||
+                                    item.excerptJson ||
+                                    item.summaryJson ||
+                                    item.protocolTitleJson ||
+                                    ""
+                                )
                               )
                             );
                             setBodyLoc(
                               parseLocalizedMap(
-                                String(item.contentJson || item.introJson || "")
+                                String(
+                                  item.contentJson ||
+                                    item.introJson ||
+                                    item.descriptionJson ||
+                                    item.abstractJson ||
+                                    item.detailsJson ||
+                                    ""
+                                )
                               )
                             );
+                            const existingStatuses = parseJsonSafe<
+                              Partial<Record<Locale, TranslationStatus>>
+                            >(
+                              typeof item.translationStatusJson === "string"
+                                ? item.translationStatusJson
+                                : "{}",
+                              {}
+                            );
+                            setTransStatus({
+                              tr: existingStatuses.tr || "PUBLISHED",
+                              az: existingStatuses.az || "PUBLISHED",
+                              en: existingStatuses.en || "PUBLISHED",
+                              ru: existingStatuses.ru || "PUBLISHED",
+                              kk: existingStatuses.kk || "PUBLISHED",
+                              uz: existingStatuses.uz || "PUBLISHED",
+                            });
                             if (activeTab === "countries") {
                               setExtra1(String(item.code || ""));
                               setExtra2(

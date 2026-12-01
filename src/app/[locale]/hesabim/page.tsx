@@ -19,14 +19,14 @@ export default async function AccountPage({
       <PageHero
         eyebrow={dict.nav.academy}
         title={dict.nav.participantPortal}
-        subtitle="Eğitim başvurularınızı takip edin ve yetkili yönetici onaylı QR kodlu sertifikalarınıza tek yerden erişin."
+        subtitle={dict.pages.participantSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.participantPortal, url: `/${locale}/hesabim` },
         ]}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <ParticipantPortal locale={locale} />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <ParticipantPortal locale={locale} dict={dict} />
       </div>
     </div>
   );

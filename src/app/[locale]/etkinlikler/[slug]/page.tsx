@@ -56,11 +56,9 @@ export default async function EventDetailPage({
   return (
     <div>
       <PageHero
-        eyebrow={`${dict.nav.events} · ${ev.type}`}
+        eyebrow={`${dict.nav.events} · ${dict.categories.events[ev.type] || ev.type}`}
         title={title}
         subtitle={parseLocalized(ev.summaryJson, locale)}
-        isDemo={ev.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.events, url: `/${locale}/etkinlikler` },
@@ -104,9 +102,9 @@ export default async function EventDetailPage({
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
             <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Etkinlik Hakkında
+              {dict.pages.eventAboutTitle}
             </h2>
             {parseLocalized(ev.descriptionJson, locale)
               .split("\n\n")
@@ -119,10 +117,10 @@ export default async function EventDetailPage({
 
           {/* Speakers */}
           {speakers.length > 0 && (
-            <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+            <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
               <h2 className="font-serif text-xl font-bold text-navy-950 flex items-center gap-2">
                 <Mic2 className="w-5 h-5 text-gold-600" />
-                <span>Konuşmacı Profilleri</span>
+                <span>{dict.pages.eventSpeakersTitle}</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {speakers.map((s, idx) => (
@@ -147,11 +145,11 @@ export default async function EventDetailPage({
 
           {/* Event Gallery */}
           {gallery.length > 0 && (
-            <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+            <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
               <h2 className="font-serif text-xl font-bold text-navy-950">
-                Etkinlik Galerisi
+                {dict.pages.eventGalleryTitle}
               </h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {gallery.map((imgUrl, idx) => (
                   <div
                     key={idx}
@@ -173,7 +171,7 @@ export default async function EventDetailPage({
             <div className="rounded-2xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-navy-950">
                 <FileText className="w-5 h-5 text-gold-600" />
-                <span>Etkinlik Sonuç Raporu / Bildiri Kitabı</span>
+                <span>{dict.pages.eventReportTitle}</span>
               </div>
               <PdfActionButtons
                 pdfUrl={ev.reportPdfUrl}
@@ -187,20 +185,20 @@ export default async function EventDetailPage({
 
         {/* Online Registration Form */}
         <div className="lg:col-span-5">
-          <div className="sticky top-32">
+          <div className="sticky top-28">
             {ev.registrationOpen ? (
               <ApplicationForm
                 type="EVENT"
                 targetId={ev.id}
                 targetTitle={title}
                 dict={dict}
-                heading="Online Etkinlik & Kongre Kaydı"
+                heading={dict.pages.eventRegHeading}
                 submitLabel={dict.common.registerNow}
-                extraFieldLabel="Katılım Türü (Dinleyici / Bildiri Sunucusu) & Notunuz"
+                extraFieldLabel={dict.pages.eventRegExtraLabel}
               />
             ) : (
               <div className="rounded-2xl bg-ivory-100 border border-ivory-200 p-6 text-sm text-navy-700">
-                Bu etkinlik için online kayıt süreci tamamlanmıştır.
+                {dict.pages.eventRegClosed}
               </div>
             )}
           </div>

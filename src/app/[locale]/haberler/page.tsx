@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import {
+  formatDateByLocale,
   getDictionary,
   parseLocalized,
   resolveLocale,
@@ -26,7 +27,7 @@ export async function generateMetadata({
     locale,
     path: "/haberler",
     title: `${dict.nav.news} — ${dict.brand.acronym}`,
-    description: "TDTİM kurumsal haberleri, kongre duyuruları ve Türk dünyası eğitim gündemi.",
+    description: dict.pages.newsSubtitle,
   });
 }
 
@@ -65,17 +66,18 @@ export default async function NewsListPage({
       <PageHero
         eyebrow={dict.home.newsEyebrow}
         title={dict.nav.news}
-        subtitle="Kurumsal gelişmeler, uluslararası eğitim haberleri, kongre duyuruları ve Türk dünyası gündemi."
+        subtitle={dict.pages.newsSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.news, url: `/${locale}/haberler` },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
         <div className="flex flex-wrap gap-2">
           {NEWS_CATEGORIES.map((cat) => {
             const active = (category || "") === cat;
+            const label = cat ? dict.categories.news[cat] || cat : dict.common.all;
             return (
               <Link
                 key={cat || "all"}
@@ -86,7 +88,7 @@ export default async function NewsListPage({
                     : "bg-white text-navy-800 border border-ivory-200 hover:bg-ivory-100"
                 }`}
               >
-                {cat || dict.common.all}
+                {label}
               </Link>
             );
           })}
@@ -106,7 +108,7 @@ export default async function NewsListPage({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-950/85 text-gold-400 text-[10px] font-bold">
-                  {item.category}
+                  {dict.categories.news[item.category] || item.category}
                 </span>
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -114,7 +116,7 @@ export default async function NewsListPage({
                   <div className="flex items-center justify-between text-xs text-navy-600">
                     <span className="inline-flex items-center gap-1.5">
                       <Newspaper className="w-3.5 h-3.5 text-gold-600" />
-                      {new Date(item.publishedAt).toLocaleDateString("tr-TR")}
+                      {formatDateByLocale(item.publishedAt, locale)}
                     </span>
                   </div>
                   <h2 className="font-serif text-xl font-bold text-navy-950 group-hover:text-gold-600 transition-colors">

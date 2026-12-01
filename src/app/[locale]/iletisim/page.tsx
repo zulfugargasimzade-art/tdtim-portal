@@ -18,7 +18,7 @@ export async function generateMetadata({
     locale,
     path: "/iletisim",
     title: `${dict.nav.contact} — ${dict.brand.acronym}`,
-    description: "TDTİM kurumsal iletişim, uluslararası iş birliği protokolü ve bilgi talepleri.",
+    description: dict.pages.contactSubtitle,
   });
 }
 
@@ -36,39 +36,39 @@ export default async function ContactPage({
       <PageHero
         eyebrow={dict.brand.acronym}
         title={dict.nav.contact}
-        subtitle="Uluslararası iş birliği, ortak projeler, kongre önerileri ve kurumsal sorularınız için bizimle iletişime geçin."
+        subtitle={dict.pages.contactSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.contact, url: `/${locale}/iletisim` },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl bg-navy-950 text-white p-8 border border-gold-500/35 space-y-6">
+          <div className="rounded-2xl bg-navy-950 text-white p-6 sm:p-8 border border-gold-500/35 space-y-6">
             <h2 className="font-serif text-2xl font-bold text-gold-400">
-              Kurumsal Koordinasyon
+              {dict.pages.contactCoordTitle}
             </h2>
             <div className="space-y-4 text-sm text-ivory-200/85">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-white">Koordinasyon Ofisleri</p>
-                  <p>Ankara (Türkiye) · Bakü (Azerbaycan)</p>
+                  <p className="font-bold text-white">{dict.pages.contactOfficesLabel}</p>
+                  <p>{dict.brand.officesSummary}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-white">E-posta</p>
+                  <p className="font-bold text-white">{dict.pages.contactEmailLabel}</p>
                   <p>info@tdtim.org</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Globe className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-white">Çalışma Dilleri</p>
-                  <p>Türkçe · Azərbaycan Türkcəsi · English · Русский</p>
+                  <p className="font-bold text-white">{dict.pages.contactLangsLabel}</p>
+                  <p>{dict.brand.workingLanguagesList}</p>
                 </div>
               </div>
             </div>
@@ -76,14 +76,12 @@ export default async function ContactPage({
 
           <div className="rounded-2xl bg-white border border-ivory-200 p-6 flex items-start gap-3 text-xs text-navy-700 shadow-sm">
             <ShieldCheck className="w-5 h-5 text-gold-600 shrink-0 mt-0.5" />
-            <p className="leading-relaxed">
-              İletişim formları spam koruması ve hız sınırlaması ile korunmaktadır. Gönderilen mesajlar doğrudan TDTİM Yönetim Paneli güvenli mesaj kutusuna kaydedilir.
-            </p>
+            <p className="leading-relaxed">{dict.pages.contactSecurityNote}</p>
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <ContactForm />
+          <ContactForm dict={dict} />
         </div>
       </div>
     </div>

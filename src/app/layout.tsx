@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Inter, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import { buildOrganizationSchema, getSiteUrl } from "@/lib/seo";
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const lora = Lora({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+const notoSerif = Noto_Serif({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-lora",
   display: "swap",
 });
@@ -35,8 +36,8 @@ export default function RootLayout({
 }>) {
   const orgSchema = buildOrganizationSchema();
   return (
-    <html lang="tr" className={`${inter.variable} ${lora.variable}`}>
-      <body className="min-h-screen flex flex-col bg-ivory-50 text-navy-900 antialiased selection:bg-gold-200 selection:text-navy-950">
+    <html lang="tr" className={`${inter.variable} ${notoSerif.variable}`}>
+      <body className="min-h-screen flex flex-col bg-ivory-50 text-navy-900 antialiased selection:bg-gold-200 selection:text-navy-950 overflow-x-clip">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

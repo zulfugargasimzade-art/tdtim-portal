@@ -30,13 +30,7 @@ export async function generateMetadata({
   });
 }
 
-const PARTNER_TYPES = [
-  { key: "", label: "Tümü" },
-  { key: "UNIVERSITY", label: "Üniversiteler" },
-  { key: "EDUCATION", label: "Eğitim Kuruluşları" },
-  { key: "PUBLIC", label: "Kamu Kurumları" },
-  { key: "NGO", label: "Sivil Toplum Kuruluşları" },
-];
+const PARTNER_TYPE_KEYS = ["", "UNIVERSITY", "EDUCATION", "PUBLIC", "NGO"];
 
 export default async function PartnershipsPage({
   params,
@@ -70,28 +64,32 @@ export default async function PartnershipsPage({
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
         <div className="rounded-2xl bg-gold-100/80 border border-gold-200 p-5 text-xs sm:text-sm text-navy-900 flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 text-gold-600 shrink-0 mt-0.5" />
           <p>
-            <strong>Şeffaflık ve Doğrulama İlkesi:</strong> TDTİM portalında yalnızca resmi olarak kurulmuş ve onaylanmış kurumsal iş birlikleri ve protokoller yayınlanır.
+            <strong>{dict.pages.partnersPolicyTitle}:</strong>{" "}
+            {dict.pages.partnersPolicyBody}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {PARTNER_TYPES.map((t) => {
-            const active = (type || "") === t.key;
+          {PARTNER_TYPE_KEYS.map((key) => {
+            const active = (type || "") === key;
+            const label = key
+              ? dict.categories.partners[key] || key
+              : dict.common.all;
             return (
               <Link
-                key={t.key || "all"}
-                href={t.key ? `/${locale}/is-birlikleri?type=${t.key}` : `/${locale}/is-birlikleri`}
+                key={key || "all"}
+                href={key ? `/${locale}/is-birlikleri?type=${key}` : `/${locale}/is-birlikleri`}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                   active
                     ? "bg-navy-900 text-gold-400"
                     : "bg-white text-navy-800 border border-ivory-200 hover:bg-ivory-100"
                 }`}
               >
-                {t.label}
+                {label}
               </Link>
             );
           })}
@@ -101,21 +99,19 @@ export default async function PartnershipsPage({
           {partners.map((p) => (
             <div
               key={p.id}
-              className="rounded-2xl bg-white border border-ivory-200 p-7 shadow-sm space-y-4"
+              className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 shadow-sm space-y-4"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
-                    <Building2 className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase text-gold-600">
-                      {p.type} · {p.country}
-                    </span>
-                    <h2 className="font-serif text-xl font-bold text-navy-950">
-                      {parseLocalized(p.nameJson, locale)}
-                    </h2>
-                  </div>
+              <div className="flex items-start gap-3.5">
+                <div className="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                  <Building2 className="w-6 h-6" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-bold uppercase text-gold-600">
+                    {dict.categories.partners[p.type] || p.type} · {p.country}
+                  </span>
+                  <h2 className="font-serif text-xl font-bold text-navy-950">
+                    {parseLocalized(p.nameJson, locale)}
+                  </h2>
                 </div>
               </div>
 
@@ -131,7 +127,9 @@ export default async function PartnershipsPage({
                       {parseLocalized(p.protocolTitleJson, locale)}
                     </p>
                     {p.protocolDate && (
-                      <p className="text-navy-600 mt-0.5">Protokol Yılı: {p.protocolDate}</p>
+                      <p className="text-navy-600 mt-0.5">
+                        {dict.pages.partnersProtocolYear}: {p.protocolDate}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -140,18 +138,18 @@ export default async function PartnershipsPage({
           ))}
         </div>
 
-        <div className="rounded-2xl bg-navy-950 text-white p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gold-500/35">
+        <div className="rounded-2xl bg-navy-950 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-gold-500/35">
           <div>
             <h3 className="font-serif text-2xl font-bold">
-              Kurumsal İş Birliği Protokolü Önerin
+              {dict.pages.partnersCtaTitle}
             </h3>
             <p className="text-sm text-ivory-200/80 mt-1">
-              Üniversiteniz veya eğitim kuruluşunuz adına resmi iş birliği sürecini başlatın.
+              {dict.pages.partnersCtaBody}
             </p>
           </div>
           <Link
             href={`/${locale}/iletisim`}
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm"
+            className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm"
           >
             <span>{dict.nav.contact}</span>
             <ArrowRight className="w-4 h-4" />

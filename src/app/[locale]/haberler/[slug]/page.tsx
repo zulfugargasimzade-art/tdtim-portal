@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import {
+  formatDateByLocale,
   getDictionary,
   parseLocalized,
   resolveLocale,
@@ -67,11 +68,9 @@ export default async function NewsDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <PageHero
-        eyebrow={`${dict.nav.news} · ${article.category}`}
+        eyebrow={`${dict.nav.news} · ${dict.categories.news[article.category] || article.category}`}
         title={title}
         subtitle={excerpt}
-        isDemo={article.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.news, url: `/${locale}/haberler` },
@@ -79,12 +78,12 @@ export default async function NewsDetailPage({
         ]}
       />
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
         <div className="flex flex-wrap items-center gap-6 text-xs text-navy-600 pb-4 border-b border-ivory-200">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <Calendar className="w-4 h-4 text-gold-600" />
             {dict.common.publishedAt}:{" "}
-            {new Date(article.publishedAt).toLocaleDateString("tr-TR")}
+            {formatDateByLocale(article.publishedAt, locale)}
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium">
             <User className="w-4 h-4 text-gold-600" />

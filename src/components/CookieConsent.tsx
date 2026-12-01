@@ -42,12 +42,12 @@ export function CookieConsent({
   if (!visible) return null;
 
   return (
-    <div className="no-print fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 rounded-2xl bg-navy-950 text-ivory-100 border border-gold-500/40 shadow-2xl p-5 animate-fade-up">
+    <div className="no-print fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-5 sm:max-w-md z-50 rounded-2xl bg-navy-950 text-ivory-100 border border-gold-500/40 shadow-2xl p-4 sm:p-5 animate-fade-up">
       <div className="flex items-start gap-3">
         <div className="p-2 rounded-xl bg-gold-500/15 text-gold-400 shrink-0">
           <Cookie className="w-5 h-5" />
         </div>
-        <div className="space-y-2 flex-1">
+        <div className="space-y-2 flex-1 min-w-0">
           <h4 className="font-serif text-sm font-bold text-white">
             {dict.cookieBanner.title}
           </h4>
@@ -63,15 +63,17 @@ export function CookieConsent({
 
           {showDetails && (
             <div className="mt-2 p-3 rounded-lg bg-navy-900 border border-white/10 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 font-medium text-white">
-                  <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-                  Zorunlu / Essential
+                  <ShieldCheck className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+                  {dict.cookieBanner.essentialLabel}
                 </span>
-                <span className="text-[10px] uppercase font-bold text-gold-400">Aktif</span>
+                <span className="text-[10px] uppercase font-bold text-gold-400">
+                  {dict.cookieBanner.activeLabel}
+                </span>
               </div>
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="text-ivory-200/80">Analitik / Analytics</span>
+              <label className="flex items-center justify-between gap-2 cursor-pointer">
+                <span className="text-ivory-200/80">{dict.cookieBanner.analyticsLabel}</span>
                 <input
                   type="checkbox"
                   checked={analytics}

@@ -69,8 +69,6 @@ export default async function AcademyDetailPage({
         eyebrow={`${dict.nav.academy} · ${modeLabel}`}
         title={title}
         subtitle={summary}
-        isDemo={program.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.academy, url: `/${locale}/akademi` },
@@ -91,31 +89,37 @@ export default async function AcademyDetailPage({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-xl bg-white border border-ivory-200 p-4 space-y-1">
               <Calendar className="w-4 h-4 text-gold-600" />
-              <p className="text-[11px] font-bold text-navy-600 uppercase">Takvim</p>
+              <p className="text-[11px] font-bold text-navy-600 uppercase">
+                {dict.pages.academyCalendarLabel}
+              </p>
               <p className="text-xs font-semibold text-navy-950">
                 {program.startDate} — {program.endDate}
               </p>
             </div>
             <div className="rounded-xl bg-white border border-ivory-200 p-4 space-y-1">
               <MapPin className="w-4 h-4 text-gold-600" />
-              <p className="text-[11px] font-bold text-navy-600 uppercase">Konum / Format</p>
+              <p className="text-[11px] font-bold text-navy-600 uppercase">
+                {dict.pages.academyLocationLabel}
+              </p>
               <p className="text-xs font-semibold text-navy-950">
                 {parseLocalized(program.locationJson, locale)}
               </p>
             </div>
             <div className="rounded-xl bg-white border border-ivory-200 p-4 space-y-1">
               <Users className="w-4 h-4 text-gold-600" />
-              <p className="text-[11px] font-bold text-navy-600 uppercase">Kontenjan</p>
+              <p className="text-[11px] font-bold text-navy-600 uppercase">
+                {dict.pages.academyCapacityLabel}
+              </p>
               <p className="text-xs font-semibold text-navy-950">
-                {program.capacity} Katılımcı · {parseLocalized(program.scheduleTextJson, locale)}
+                {program.capacity} {dict.pages.academyParticipantsUnit} · {parseLocalized(program.scheduleTextJson, locale)}
               </p>
             </div>
           </div>
 
           {/* Curriculum */}
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 space-y-4 shadow-sm">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 space-y-4 shadow-sm">
             <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Eğitim İçeriği ve Müfredat
+              {dict.pages.academyCurriculumTitle}
             </h2>
             <ul className="space-y-3">
               {curriculum.map((mod, idx) => (
@@ -132,10 +136,10 @@ export default async function AcademyDetailPage({
 
           {/* Instructor */}
           {program.instructor && (
-            <div className="rounded-2xl bg-navy-950 text-white p-7 border border-gold-500/35 space-y-3">
+            <div className="rounded-2xl bg-navy-950 text-white p-6 sm:p-7 border border-gold-500/35 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold text-gold-400 uppercase tracking-wider">
                 <GraduationCap className="w-4 h-4" />
-                <span>Program Eğitmeni</span>
+                <span>{dict.pages.academyInstructorLabel}</span>
               </div>
               <h3 className="font-serif text-xl font-bold">{program.instructor.fullName}</h3>
               <p className="text-xs text-gold-300">
@@ -152,23 +156,21 @@ export default async function AcademyDetailPage({
           <div className="rounded-2xl bg-gold-100/70 border border-gold-200 p-5 flex items-start gap-3 text-xs text-navy-900">
             <ShieldCheck className="w-5 h-5 text-gold-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold">QR Kodlu Resmi Katılım Belgesi</p>
-              <p className="mt-1 leading-relaxed">
-                Eğitimi başarıyla tamamlayan katılımcılar için QR kodlu sertifikalar yalnızca yetkili TDTİM yöneticisinin onayıyla oluşturulur ve Sertifika Doğrulama Sistemi üzerinden kamuya açık şekilde doğrulanabilir.
-              </p>
+              <p className="font-bold">{dict.pages.academyCertBoxTitle}</p>
+              <p className="mt-1 leading-relaxed">{dict.pages.academyCertBoxBody}</p>
             </div>
           </div>
         </div>
 
         {/* Online Application Form */}
         <div className="lg:col-span-5">
-          <div className="sticky top-32">
+          <div className="sticky top-28">
             <ApplicationForm
               type="TRAINING"
               targetId={program.id}
               targetTitle={title}
               dict={dict}
-              heading="Eğitim Başvuru Formu"
+              heading={dict.pages.academyApplyHeading}
               submitLabel={dict.common.applyNow}
             />
           </div>

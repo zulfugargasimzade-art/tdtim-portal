@@ -29,7 +29,7 @@ export function ApplicationForm({
   const [country, setCountry] = useState("");
   const [institution, setInstitution] = useState("");
   const [message, setMessage] = useState("");
-  const [websiteUrl, setWebsiteUrl] = useState(""); // honeypot
+  const [websiteUrl, setWebsiteUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successId, setSuccessId] = useState("");
@@ -58,7 +58,7 @@ export function ApplicationForm({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Başvuru gönderilemedi.");
+        setError(data.error || dict.forms.errorSubmit);
       } else {
         setSuccessId(data.id);
         setFullName("");
@@ -69,7 +69,7 @@ export function ApplicationForm({
         setMessage("");
       }
     } catch {
-      setError("Bağlantı hatası oluştu. Lütfen tekrar deneyin.");
+      setError(dict.forms.errorNetwork);
     } finally {
       setLoading(false);
     }
@@ -79,19 +79,19 @@ export function ApplicationForm({
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-emerald-950 space-y-2">
         <div className="flex items-center gap-2 font-serif text-lg font-bold">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           <span>{dict.common.successTitle}</span>
         </div>
         <p className="text-sm text-emerald-800">
-          Başvuru referans kodunuz: <strong className="font-mono">{successId}</strong>.
-          Yetkili değerlendirme süreci sonrasında e-posta adresiniz üzerinden bilgilendirme yapılacaktır.
+          {dict.forms.appRefLabel}: <strong className="font-mono">{successId}</strong>.{" "}
+          {dict.forms.appFollowUp}
         </p>
         <button
           type="button"
           onClick={() => setSuccessId("")}
           className="mt-2 text-xs font-semibold underline text-emerald-700 hover:text-emerald-900"
         >
-          Yeni başvuru gönder
+          {dict.forms.newApplication}
         </button>
       </div>
     );
@@ -100,7 +100,7 @@ export function ApplicationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white border border-ivory-200 shadow-sm p-6 sm:p-8 space-y-4"
+      className="rounded-2xl bg-white border border-ivory-200 shadow-sm p-5 sm:p-8 space-y-4"
     >
       {heading && (
         <h3 className="font-serif text-xl font-bold text-navy-950 pb-2 border-b border-ivory-200">
@@ -108,7 +108,6 @@ export function ApplicationForm({
         </h3>
       )}
 
-      {/* Honeypot anti-spam field */}
       <input
         type="text"
         name="website_url"
@@ -130,7 +129,7 @@ export function ApplicationForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-navy-800 mb-1.5">
-            Ad Soyad / Full Name *
+            {dict.forms.fullName} *
           </label>
           <input
             type="text"
@@ -138,12 +137,12 @@ export function ApplicationForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-            placeholder="Dr. / Öğr. / Ad Soyad"
+            placeholder={dict.forms.fullNamePlaceholder}
           />
         </div>
         <div>
           <label className="block text-xs font-semibold text-navy-800 mb-1.5">
-            E-posta / Email *
+            {dict.forms.email} *
           </label>
           <input
             type="email"
@@ -151,19 +150,19 @@ export function ApplicationForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-            placeholder="ad.soyad@kurum.edu"
+            placeholder={dict.forms.emailPlaceholder}
           />
         </div>
         <div>
           <label className="block text-xs font-semibold text-navy-800 mb-1.5">
-            Telefon / Phone
+            {dict.forms.phone}
           </label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-            placeholder="+90 / +994 / +7 ..."
+            placeholder={dict.forms.phonePlaceholder}
           />
         </div>
         <div>
@@ -175,34 +174,34 @@ export function ApplicationForm({
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-            placeholder="Türkiye, Azerbaycan, Kazakistan..."
+            placeholder={dict.forms.countryPlaceholder}
           />
         </div>
       </div>
 
       <div>
         <label className="block text-xs font-semibold text-navy-800 mb-1.5">
-          {dict.common.institution} / Üniversite
+          {dict.forms.institutionLabel}
         </label>
         <input
           type="text"
           value={institution}
           onChange={(e) => setInstitution(e.target.value)}
           className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-          placeholder="Üniversite, kurum veya kuruluş adı"
+          placeholder={dict.forms.institutionPlaceholder}
         />
       </div>
 
       <div>
         <label className="block text-xs font-semibold text-navy-800 mb-1.5">
-          {extraFieldLabel || "Başvuru Notu / Motivasyon"}
+          {extraFieldLabel || dict.forms.noteLabel}
         </label>
         <textarea
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="w-full px-3.5 py-2.5 rounded-lg border border-ivory-200 bg-ivory-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
-          placeholder="Kısa akademik profiliniz veya başvuru notunuz..."
+          placeholder={dict.forms.notePlaceholder}
         />
       </div>
 

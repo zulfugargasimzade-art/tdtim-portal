@@ -31,14 +31,14 @@ export async function generateMetadata({
   });
 }
 
-const CATEGORIES = [
-  { key: "", label: "Tümü" },
-  { key: "LEADERSHIP", label: "Liderlik" },
-  { key: "VOLUNTEERING", label: "Gönüllülük" },
-  { key: "SCHOLARSHIP", label: "Doğrulanmış Burslar" },
-  { key: "ACADEMIC", label: "Akademik Gelişim" },
-  { key: "STUDENT_MEETUP", label: "Öğrenci Buluşmaları" },
-  { key: "PROJECT", label: "Gençlik Projeleri" },
+const CATEGORY_KEYS = [
+  "",
+  "LEADERSHIP",
+  "VOLUNTEERING",
+  "SCHOLARSHIP",
+  "ACADEMIC",
+  "STUDENT_MEETUP",
+  "PROJECT",
 ];
 
 export default async function YouthPage({
@@ -66,7 +66,7 @@ export default async function YouthPage({
     <div>
       <PageHero
         eyebrow={dict.home.youthEyebrow}
-        title="Gençlik ve Akademik Gelişim Platformu"
+        title={dict.pages.youthHeroTitle}
         subtitle={dict.home.youthSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
@@ -74,39 +74,36 @@ export default async function YouthPage({
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        {/* Authority verification policy notice */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10 sm:space-y-12">
         <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 flex items-start gap-3 text-xs sm:text-sm text-emerald-950">
           <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
           <div>
-            <p className="font-bold">Doğrulanmış Burs ve Fırsat Politikası</p>
-            <p className="mt-0.5 text-emerald-900">
-              Bu platformda yer alan burs, liderlik ve öğrenci fırsatları yalnızca yetkili koordinatörler tarafından doğrulandıktan sonra yayınlanır.
-            </p>
+            <p className="font-bold">{dict.pages.youthPolicyTitle}</p>
+            <p className="mt-0.5 text-emerald-900">{dict.pages.youthPolicyBody}</p>
           </div>
         </div>
 
-        {/* Category Filter */}
         <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => {
-            const active = (category || "") === cat.key;
+          {CATEGORY_KEYS.map((key) => {
+            const active = (category || "") === key;
+            const label = key ? dict.categories.youth[key] || key : dict.common.all;
             return (
               <Link
-                key={cat.key}
-                href={cat.key ? `/${locale}/genclik?category=${cat.key}` : `/${locale}/genclik`}
+                key={key || "all"}
+                href={key ? `/${locale}/genclik?category=${key}` : `/${locale}/genclik`}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                   active
                     ? "bg-navy-900 text-gold-400"
                     : "bg-white text-navy-800 border border-ivory-200 hover:bg-ivory-100"
                 }`}
               >
-                {cat.label}
+                {label}
               </Link>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
           <div className="lg:col-span-7 space-y-5">
             {opportunities.length > 0 ? (
               opportunities.map((op) => (
@@ -114,16 +111,14 @@ export default async function YouthPage({
                   key={op.id}
                   className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 shadow-sm space-y-3"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-md bg-navy-900 text-gold-400 text-[10px] font-bold">
-                        {op.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        {op.verifierName}
-                      </span>
-                    </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-md bg-navy-900 text-gold-400 text-[10px] font-bold">
+                      {dict.categories.youth[op.category] || op.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {dict.brand.verifiedTag}
+                    </span>
                   </div>
 
                   <h2 className="font-serif text-xl font-bold text-navy-950">
@@ -136,11 +131,12 @@ export default async function YouthPage({
                     {op.deadline && (
                       <span className="inline-flex items-center gap-1 font-semibold text-navy-800">
                         <Calendar className="w-3.5 h-3.5 text-gold-600" />
-                        Son Başvuru: {op.deadline}
+                        {dict.pages.youthDeadlineLabel}: {op.deadline}
                       </span>
                     )}
                     <span>
-                      Koşul: {parseLocalized(op.eligibilityJson, locale)}
+                      {dict.pages.youthEligibilityLabel}:{" "}
+                      {parseLocalized(op.eligibilityJson, locale)}
                     </span>
                   </div>
                 </div>
@@ -151,13 +147,13 @@ export default async function YouthPage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-32">
+            <div className="sticky top-28">
               <ApplicationForm
                 type="YOUTH"
-                targetTitle="TDTİM Gençlik ve Akademik Gelişim Programları"
+                targetTitle={dict.pages.youthHeroTitle}
                 dict={dict}
-                heading="Gençlik Programları Başvuru Formu"
-                extraFieldLabel="İlgilendiğiniz Program / Gönüllülük veya Liderlik Alanı"
+                heading={dict.pages.youthFormHeading}
+                extraFieldLabel={dict.pages.youthFormExtraLabel}
               />
             </div>
           </div>

@@ -27,9 +27,11 @@ export async function generateMetadata({
     locale,
     path: "/etkinlikler",
     title: `${dict.nav.events} — ${dict.brand.acronym}`,
-    description: "Uluslararası kongreler, sempozyumlar, konferanslar, çalıştaylar ve online kayıt sistemi.",
+    description: dict.pages.eventsSubtitle,
   });
 }
+
+const EVENT_TYPE_KEYS = ["", "CONGRESS", "SYMPOSIUM", "CONFERENCE", "WORKSHOP", "YOUTH_MEETUP"];
 
 export default async function EventsPage({
   params,
@@ -48,53 +50,42 @@ export default async function EventsPage({
     orderBy: { startDate: "asc" },
   });
 
-  const types = [
-    { key: "", label: dict.common.all },
-    { key: "CONGRESS", label: "Kongre" },
-    { key: "SYMPOSIUM", label: "Sempozyum" },
-    { key: "CONFERENCE", label: "Konferans" },
-    { key: "WORKSHOP", label: "Çalıştay" },
-    { key: "YOUTH_MEETUP", label: "Gençlik Buluşması" },
-  ];
-
   return (
     <div>
       <PageHero
         eyebrow={dict.home.eventsEyebrow}
-        title="Etkinlik ve Kongre Sistemi"
-        subtitle="Etkinlik takvimi, uluslararası kongre ve konferanslar, konuşmacı profilleri, online kayıt ve sonuç raporları."
+        title={dict.pages.eventsHeroTitle}
+        subtitle={dict.pages.eventsSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.events, url: `/${locale}/etkinlikler` },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
         <div className="flex flex-wrap gap-2">
-          {types.map((t) => {
-            const active = (type || "") === t.key;
+          {EVENT_TYPE_KEYS.map((key) => {
+            const active = (type || "") === key;
+            const label = key ? dict.categories.events[key] || key : dict.common.all;
             return (
               <Link
-                key={t.key || "all"}
-                href={t.key ? `/${locale}/etkinlikler?type=${t.key}` : `/${locale}/etkinlikler`}
+                key={key || "all"}
+                href={key ? `/${locale}/etkinlikler?type=${key}` : `/${locale}/etkinlikler`}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                   active
                     ? "bg-navy-900 text-gold-400"
                     : "bg-white text-navy-800 border border-ivory-200 hover:bg-ivory-100"
                 }`}
               >
-                {t.label}
+                {label}
               </Link>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map((ev) => {
-            const speakers = parseJsonSafe<{ name: string }[]>(
-              ev.speakersJson,
-              []
-            );
+            const speakers = parseJsonSafe<{ name: string }[]>(ev.speakersJson, []);
             return (
               <div
                 key={ev.id}
@@ -115,7 +106,7 @@ export default async function EventsPage({
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
                     <span className="text-[11px] font-bold text-gold-600 uppercase">
-                      {ev.type}
+                      {dict.categories.events[ev.type] || ev.type}
                     </span>
                     <h2 className="font-serif text-xl font-bold text-navy-950 leading-snug">
                       {parseLocalized(ev.titleJson, locale)}
@@ -125,11 +116,11 @@ export default async function EventsPage({
                     </p>
                     <div className="pt-2 space-y-1 text-xs text-navy-600">
                       <p className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-gold-600" />
+                        <MapPin className="w-3.5 h-3.5 text-gold-600 shrink-0" />
                         <span>{parseLocalized(ev.locationJson, locale)}</span>
                       </p>
                       <p className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-gold-600" />
+                        <Calendar className="w-3.5 h-3.5 text-gold-600 shrink-0" />
                         <span>
                           {ev.startDate}
                           {ev.endDate ? ` — ${ev.endDate}` : ""}
@@ -137,8 +128,10 @@ export default async function EventsPage({
                       </p>
                       {speakers.length > 0 && (
                         <p className="flex items-center gap-1.5">
-                          <Users className="w-3.5 h-3.5 text-gold-600" />
-                          <span>{speakers.length} Davetli Konuşmacı</span>
+                          <Users className="w-3.5 h-3.5 text-gold-600 shrink-0" />
+                          <span>
+                            {speakers.length} {dict.pages.eventsSpeakersCount}
+                          </span>
                         </p>
                       )}
                     </div>
@@ -147,7 +140,9 @@ export default async function EventsPage({
                     href={`/${locale}/etkinlikler/${ev.slug}`}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition-colors"
                   >
-                    <span>{dict.common.details} & {dict.common.registerNow}</span>
+                    <span>
+                      {dict.common.details} · {dict.common.registerNow}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5 text-gold-400" />
                   </Link>
                 </div>

@@ -17,16 +17,16 @@ export function SectionHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div className="max-w-2xl space-y-2.5">
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+      <div className="max-w-2xl space-y-2.5 min-w-0">
         <div className="inline-flex items-center gap-2">
-          <span className="h-px w-6 bg-gold-500" />
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
+          <span className="h-px w-6 bg-gold-500 shrink-0" />
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-600">
             {eyebrow}
           </span>
         </div>
         <h2
-          className={`font-serif text-3xl sm:text-4xl font-bold leading-tight ${
+          className={`font-serif text-[clamp(1.5rem,4vw,2.35rem)] font-bold leading-[1.24] pb-0.5 ${
             dark ? "text-white" : "text-navy-950"
           }`}
         >
@@ -52,8 +52,6 @@ export function PageHero({
   title,
   subtitle,
   breadcrumbs,
-  isDemo,
-  demoTag,
 }: {
   eyebrow: string;
   title: string;
@@ -69,11 +67,11 @@ export function PageHero({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-4">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ivory-200/75">
           {breadcrumbs.map((b, i) => (
             <React.Fragment key={b.url}>
-              {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-gold-500/70" />}
+              {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-gold-500/70 shrink-0" />}
               {i < breadcrumbs.length - 1 ? (
                 <Link href={b.url} className="hover:text-gold-400 transition-colors">
                   {b.name}
@@ -86,16 +84,16 @@ export function PageHero({
         </nav>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
             {eyebrow}
           </span>
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white max-w-4xl leading-tight">
+        <h1 className="font-serif text-[clamp(1.75rem,5vw,3rem)] font-bold text-white max-w-4xl leading-[1.22] pb-1">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-base sm:text-lg text-ivory-200/80 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-lg text-ivory-200/80 max-w-3xl leading-relaxed">
             {subtitle}
           </p>
         )}

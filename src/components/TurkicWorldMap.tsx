@@ -95,14 +95,14 @@ export function TurkicWorldMap({ countries, locale, dict }: TurkicWorldMapProps)
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {/* Real Natural Earth 1:50m Interactive Eurasian Map */}
-      <div className="lg:col-span-8 relative rounded-2xl bg-[#051020] border border-gold-500/35 overflow-hidden shadow-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[420px] sm:min-h-[500px]">
+      <div className="lg:col-span-8 relative rounded-2xl bg-[#051020] border border-gold-500/35 overflow-hidden shadow-2xl p-3 sm:p-5 flex flex-col justify-between min-h-[340px] sm:min-h-[480px]">
         {/* Map Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs z-10 mb-2">
-          <div className="inline-flex items-center gap-2 font-semibold tracking-wider uppercase text-gold-400">
-            <Globe2 className="w-4 h-4" />
-            <span>TÜRK DÜNYASI COĞRAFİ AKADEMİK AĞI</span>
+          <div className="inline-flex items-center gap-2 font-semibold tracking-wider uppercase text-gold-400 min-w-0">
+            <Globe2 className="w-4 h-4 shrink-0" />
+            <span className="truncate text-[11px] sm:text-xs">{dict.home.mapNetworkBanner}</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <div className="hidden sm:flex items-center gap-3 text-[11px] text-ivory-200/80">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-[#C5A059] inline-block" />
@@ -119,8 +119,8 @@ export function TurkicWorldMap({ countries, locale, dict }: TurkicWorldMapProps)
                 type="button"
                 onClick={handleZoomIn}
                 className="p-1.5 rounded text-ivory-200 hover:bg-navy-800 hover:text-gold-400 transition-colors"
-                title="Yakınlaştır"
-                aria-label="Yakınlaştır"
+                title={dict.home.mapZoomIn}
+                aria-label={dict.home.mapZoomIn}
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
@@ -128,8 +128,8 @@ export function TurkicWorldMap({ countries, locale, dict }: TurkicWorldMapProps)
                 type="button"
                 onClick={handleZoomOut}
                 className="p-1.5 rounded text-ivory-200 hover:bg-navy-800 hover:text-gold-400 transition-colors"
-                title="Uzaklaştır"
-                aria-label="Uzaklaştır"
+                title={dict.home.mapZoomOut}
+                aria-label={dict.home.mapZoomOut}
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
@@ -138,8 +138,8 @@ export function TurkicWorldMap({ countries, locale, dict }: TurkicWorldMapProps)
                   type="button"
                   onClick={handleReset}
                   className="p-1.5 rounded text-gold-400 hover:bg-navy-800 transition-colors"
-                  title="Sıfırla"
-                  aria-label="Sıfırla"
+                  title={dict.home.mapReset}
+                  aria-label={dict.home.mapReset}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -152,7 +152,7 @@ export function TurkicWorldMap({ countries, locale, dict }: TurkicWorldMapProps)
         <div className="relative flex-1 w-full rounded-xl overflow-hidden bg-[#061529] border border-white/10">
           <svg
             viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
-            className="w-full h-full min-h-[300px] sm:min-h-[370px] select-none transition-all duration-300"
+            className="w-full h-full min-h-[220px] sm:min-h-[360px] select-none transition-all duration-300"
             role="img"
             aria-label={dict.home.mapTitle}
           >

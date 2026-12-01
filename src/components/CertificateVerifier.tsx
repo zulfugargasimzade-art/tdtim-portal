@@ -21,7 +21,6 @@ interface VerifiedCert {
   status: string;
   issuedByName: string;
   notes?: string | null;
-  isDemo: boolean;
   verifyUrl: string;
   qrDataUrl: string;
 }
@@ -52,12 +51,12 @@ export function CertificateVerifier({
       );
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Sertifika doğrulanamadı.");
+        setError(dict.certificate.notFoundFallback);
       } else {
         setCert(data.certificate);
       }
     } catch {
-      setError("Doğrulama sunucusuna ulaşılamadı.");
+      setError(dict.certificate.serverError);
     } finally {
       setLoading(false);
     }
@@ -72,8 +71,7 @@ export function CertificateVerifier({
 
   return (
     <div className="space-y-8">
-      {/* Search Bar */}
-      <div className="no-print rounded-2xl bg-white border border-ivory-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <div className="no-print rounded-2xl bg-white border border-ivory-200 p-5 sm:p-8 shadow-sm space-y-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -87,14 +85,14 @@ export function CertificateVerifier({
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="Sertifika kodu (Örn: TDTIM-2026-0001)"
+              placeholder={dict.certificate.inputPlaceholder}
               className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-ivory-200 bg-ivory-50 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold border border-gold-500/40 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold border border-gold-500/40 transition-colors shrink-0"
           >
             <QrCode className="w-4 h-4 text-gold-400" />
             <span>{loading ? dict.common.loading : dict.nav.verifyCert}</span>
@@ -102,7 +100,7 @@ export function CertificateVerifier({
         </form>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-navy-600">
-          <span>Kayıtlı doğrulama örnekleri:</span>
+          <span>{dict.certificate.sampleCodesLabel}</span>
           {["TDTIM-2026-0001", "TDTIM-2026-0002"].map((sample) => (
             <button
               key={sample}
@@ -123,13 +121,12 @@ export function CertificateVerifier({
         <div className="rounded-2xl bg-red-50 border border-red-200 p-6 flex items-center gap-3 text-red-900">
           <ShieldAlert className="w-6 h-6 text-red-600 shrink-0" />
           <div>
-            <p className="font-bold text-sm">Doğrulama Sonucu: Geçersiz / Bulunamadı</p>
+            <p className="font-bold text-sm">{dict.certificate.notFoundTitle}</p>
             <p className="text-xs mt-0.5">{error}</p>
           </div>
         </div>
       )}
 
-      {/* Official Verifiable Certificate Presentation Card */}
       {cert && (
         <div className="space-y-4">
           <div className="no-print flex items-center justify-between flex-wrap gap-3">
@@ -153,55 +150,56 @@ export function CertificateVerifier({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800"
             >
               <Printer className="w-4 h-4 text-gold-400" />
-              <span>Yazdır / PDF Kaydet</span>
+              <span>{dict.certificate.printButton}</span>
             </button>
           </div>
 
-          {/* Prestigious Diploma / Certificate Design */}
-          <div className="relative rounded-3xl bg-white border-[6px] border-double border-gold-500 p-8 sm:p-12 shadow-2xl overflow-hidden">
+          <div className="relative rounded-3xl bg-white border-[6px] border-double border-gold-500 p-6 sm:p-12 shadow-2xl overflow-hidden">
             <div className="absolute inset-0 bg-turkic-pattern-light pointer-events-none" />
             <div className="relative z-10 flex flex-col items-center text-center space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-gold-500 bg-white shadow">
-                  <img
-                    src="/images/tdtim-logo.jpg"
-                    alt="TDTİM"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-gold-500 bg-white shadow">
+                <img
+                  src="/images/tdtim-logo.jpg"
+                  alt={dict.brand.acronym}
+                  className="w-full h-full object-cover"
+                />
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold-600">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-600">
                   {dict.brand.fullName}
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-navy-950">
-                  KATILIM VE BAŞARI SERTİFİKASI
+                <h2 className="font-serif text-[clamp(1.4rem,4vw,2.25rem)] font-bold text-navy-950">
+                  {dict.certificate.diplomaHeading}
                 </h2>
               </div>
 
-              <div className="h-px w-48 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
+              <div className="h-px w-40 bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
 
               <div className="space-y-2 max-w-2xl">
                 <p className="text-xs uppercase tracking-widest text-navy-600">
-                  Sayın / Awarded To
+                  {dict.certificate.awardedTo}
                 </p>
-                <p className="font-serif text-3xl font-bold text-navy-950">
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-navy-950">
                   {cert.recipientName}
                 </p>
                 <p className="text-sm text-navy-700 pt-2">
-                  Aşağıda belirtilen uluslararası eğitim programını başarıyla tamamladığı doğrulanmıştır:
+                  {dict.certificate.completionStatement}
                 </p>
-                <p className="font-serif text-xl font-bold text-navy-900 pt-1">
+                <p className="font-serif text-lg sm:text-xl font-bold text-navy-900 pt-1">
                   {parseLocalized(cert.programTitleJson, locale)}
                 </p>
               </div>
 
-              <div className="w-full max-w-2xl pt-6 border-t border-ivory-200 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center text-left">
+              <div className="w-full max-w-2xl pt-6 border-t border-ivory-200 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center text-center sm:text-left">
                 <div className="space-y-1 text-xs">
-                  <p className="text-navy-500 uppercase font-semibold">Sertifika Kodu</p>
+                  <p className="text-navy-500 uppercase font-semibold">
+                    {dict.certificate.codeLabel}
+                  </p>
                   <p className="font-mono font-bold text-navy-950">{cert.code}</p>
-                  <p className="text-navy-500 uppercase font-semibold pt-2">Düzenlenme Tarihi</p>
+                  <p className="text-navy-500 uppercase font-semibold pt-2">
+                    {dict.certificate.issueDateLabel}
+                  </p>
                   <p className="font-semibold text-navy-950">{cert.issueDate}</p>
                 </div>
 
@@ -213,14 +211,18 @@ export function CertificateVerifier({
                   />
                   <span className="text-[10px] text-navy-600 mt-1 flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-gold-600" />
-                    QR Doğrulanabilir
+                    {dict.certificate.qrVerifiable}
                   </span>
                 </div>
 
                 <div className="space-y-1 text-xs sm:text-right">
-                  <p className="text-navy-500 uppercase font-semibold">Onaylayan Yetkili</p>
+                  <p className="text-navy-500 uppercase font-semibold">
+                    {dict.certificate.issuedByLabel}
+                  </p>
                   <p className="font-bold text-navy-950">{cert.issuedByName}</p>
-                  <p className="text-navy-500 uppercase font-semibold pt-2">Durum</p>
+                  <p className="text-navy-500 uppercase font-semibold pt-2">
+                    {dict.certificate.statusLabel}
+                  </p>
                   <p
                     className={`font-bold ${
                       cert.status === "VALID" ? "text-emerald-700" : "text-red-700"

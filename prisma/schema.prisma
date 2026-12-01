@@ -46,117 +46,123 @@ model SiteSetting {
 }
 
 model CorporatePage {
-  id                 String   @id @default(cuid())
-  slug               String   @unique
-  titleJson          String   // {tr, az, en, ru}
-  subtitleJson       String   // {tr, az, en, ru}
-  contentJson        String   // {tr, az, en, ru}
-  structuredDataJson String   @default("{}") // board members, org nodes, values, documents
-  seoTitleJson       String   @default("{}")
-  seoDescJson        String   @default("{}")
-  isDemo             Boolean  @default(true)
-  orderIndex         Int      @default(0)
-  updatedAt          DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  titleJson             String   // {tr, az, en, ru, kk, uz}
+  subtitleJson          String   // {tr, az, en, ru, kk, uz}
+  contentJson           String   // {tr, az, en, ru, kk, uz}
+  structuredDataJson    String   @default("{}") // board members, org nodes, values, documents
+  seoTitleJson          String   @default("{}")
+  seoDescJson           String   @default("{}")
+  translationStatusJson String   @default("{}") // per-locale: DRAFT|PENDING_TRANSLATION|TRANSLATED|IN_REVIEW|PUBLISHED
+  isDemo                Boolean  @default(false)
+  orderIndex            Int      @default(0)
+  updatedAt             DateTime @updatedAt
 }
 
 model Country {
-  id                  String   @id @default(cuid())
-  slug                String   @unique
-  code                String
-  status              String   @default("MEMBER") // MEMBER | OBSERVER
-  mapX                Float    @default(50)
-  mapY                Float    @default(50)
-  nameJson            String
-  capitalJson         String   @default("{}")
-  introJson           String
-  educationSystemJson String
-  universitiesJson    String   @default("[]")
-  cooperationsJson    String   @default("[]")
-  isVerified          Boolean  @default(false)
-  isDemo              Boolean  @default(true)
-  orderIndex          Int      @default(0)
-  updatedAt           DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  code                  String
+  status                String   @default("MEMBER") // MEMBER | OBSERVER
+  mapX                  Float    @default(50)
+  mapY                  Float    @default(50)
+  nameJson              String
+  capitalJson           String   @default("{}")
+  introJson             String
+  educationSystemJson   String
+  universitiesJson      String   @default("[]")
+  cooperationsJson      String   @default("[]")
+  translationStatusJson String   @default("{}")
+  isVerified            Boolean  @default(false)
+  isDemo                Boolean  @default(false)
+  orderIndex            Int      @default(0)
+  updatedAt             DateTime @updatedAt
 }
 
 model News {
-  id           String   @id @default(cuid())
-  slug         String   @unique
-  category     String   @default("KURUMSAL") // KURUMSAL | EGITIM | TURK_DUNYASI | GENCLIK | ETKINLIK | YAYIN
-  titleJson    String
-  excerptJson  String
-  contentJson  String
-  imageUrl     String?
-  ogImageUrl   String?
-  authorName   String   @default("TDTİM Editoryal")
-  publishedAt  DateTime @default(now())
-  isPublished  Boolean  @default(true)
-  isFeatured   Boolean  @default(false)
-  isDemo       Boolean  @default(true)
-  countrySlug  String?
-  projectSlug  String?
-  seoTitleJson String   @default("{}")
-  seoDescJson  String   @default("{}")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  category              String   @default("KURUMSAL") // KURUMSAL | EGITIM | TURK_DUNYASI | GENCLIK | ETKINLIK | YAYIN
+  titleJson             String
+  excerptJson           String
+  contentJson           String
+  imageUrl              String?
+  ogImageUrl            String?
+  authorName            String   @default("TDTİM Editoryal")
+  publishedAt           DateTime @default(now())
+  isPublished           Boolean  @default(true)
+  isFeatured            Boolean  @default(false)
+  isDemo                Boolean  @default(false)
+  countrySlug           String?
+  projectSlug           String?
+  seoTitleJson          String   @default("{}")
+  seoDescJson           String   @default("{}")
+  translationStatusJson String   @default("{}")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model Project {
-  id              String   @id @default(cuid())
-  slug            String   @unique
-  status          String   @default("ACTIVE") // ACTIVE | COMPLETED | PLANNED
-  titleJson       String
-  summaryJson     String
-  descriptionJson String
-  objectivesJson  String   @default("[]") // localized list or array
-  partnersJson    String   @default("[]")
-  countriesJson   String   @default("[]") // array of country slugs
-  startDate       String?
-  endDate         String?
-  imageUrl        String?
-  galleryJson     String   @default("[]")
-  reportPdfUrl    String?
-  isFeatured      Boolean  @default(false)
-  isDemo          Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  status                String   @default("ACTIVE") // ACTIVE | COMPLETED | PLANNED
+  titleJson             String
+  summaryJson           String
+  descriptionJson       String
+  objectivesJson        String   @default("[]") // localized list or array
+  partnersJson          String   @default("[]")
+  countriesJson         String   @default("[]") // array of country slugs
+  startDate             String?
+  endDate               String?
+  imageUrl              String?
+  galleryJson           String   @default("[]")
+  reportPdfUrl          String?
+  translationStatusJson String   @default("{}")
+  isFeatured            Boolean  @default(false)
+  isDemo                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model Instructor {
-  id              String            @id @default(cuid())
-  fullName        String
-  titleJson       String
-  bioJson         String
-  institutionJson String
-  country         String?
-  photoUrl        String?
-  expertiseJson   String            @default("[]")
-  isDemo          Boolean           @default(true)
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
-  programs        TrainingProgram[]
+  id                    String            @id @default(cuid())
+  fullName              String
+  titleJson             String
+  bioJson               String
+  institutionJson       String
+  country               String?
+  photoUrl              String?
+  expertiseJson         String            @default("[]")
+  translationStatusJson String            @default("{}")
+  isDemo                Boolean           @default(false)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  programs              TrainingProgram[]
 }
 
 model TrainingProgram {
-  id               String        @id @default(cuid())
-  slug             String        @unique
-  mode             String        @default("HYBRID") // ONLINE | IN_PERSON | HYBRID
-  category         String        @default("AKADEMIK")
-  titleJson        String
-  summaryJson      String
-  curriculumJson   String        @default("[]")
-  scheduleTextJson String        @default("{}")
-  locationJson     String        @default("{}")
-  startDate        String?
-  endDate          String?
-  capacity         Int           @default(50)
-  imageUrl         String?
-  instructorId     String?
-  instructor       Instructor?   @relation(fields: [instructorId], references: [id], onDelete: SetNull)
-  isPublished      Boolean       @default(true)
-  isDemo           Boolean       @default(true)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  certificates     Certificate[]
+  id                    String        @id @default(cuid())
+  slug                  String        @unique
+  mode                  String        @default("HYBRID") // ONLINE | IN_PERSON | HYBRID
+  category              String        @default("AKADEMIK")
+  titleJson             String
+  summaryJson           String
+  curriculumJson        String        @default("[]")
+  scheduleTextJson      String        @default("{}")
+  locationJson          String        @default("{}")
+  startDate             String?
+  endDate               String?
+  capacity              Int           @default(50)
+  imageUrl              String?
+  instructorId          String?
+  instructor            Instructor?   @relation(fields: [instructorId], references: [id], onDelete: SetNull)
+  translationStatusJson String        @default("{}")
+  isPublished           Boolean       @default(true)
+  isDemo                Boolean       @default(false)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  certificates          Certificate[]
 }
 
 model Certificate {
@@ -175,83 +181,87 @@ model Certificate {
   issuedByName     String
   issuedByUserId   String?
   notes            String?
-  isDemo           Boolean          @default(true)
+  isDemo           Boolean          @default(false)
   createdAt        DateTime         @default(now())
 }
 
 model Event {
-  id               String   @id @default(cuid())
-  slug             String   @unique
-  type             String   @default("CONGRESS") // CONGRESS | CONFERENCE | SYMPOSIUM | WORKSHOP | YOUTH_MEETUP
-  titleJson        String
-  summaryJson      String
-  descriptionJson  String
-  locationJson     String
-  startDate        String
-  endDate          String?
-  registrationOpen Boolean  @default(true)
-  imageUrl         String?
-  speakersJson     String   @default("[]")
-  galleryJson      String   @default("[]")
-  reportPdfUrl     String?
-  countrySlug      String?
-  isFeatured       Boolean  @default(false)
-  isDemo           Boolean  @default(true)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  type                  String   @default("CONGRESS") // CONGRESS | CONFERENCE | SYMPOSIUM | WORKSHOP | YOUTH_MEETUP
+  titleJson             String
+  summaryJson           String
+  descriptionJson       String
+  locationJson          String
+  startDate             String
+  endDate               String?
+  registrationOpen      Boolean  @default(true)
+  imageUrl              String?
+  speakersJson          String   @default("[]")
+  galleryJson           String   @default("[]")
+  reportPdfUrl          String?
+  countrySlug           String?
+  translationStatusJson String   @default("{}")
+  isFeatured            Boolean  @default(false)
+  isDemo                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model Publication {
-  id            String   @id @default(cuid())
-  slug          String   @unique
-  type          String   @default("REPORT") // BOOK | ARTICLE | REPORT | JOURNAL | PROCEEDINGS
-  titleJson     String
-  abstractJson  String
-  authors       String
-  publishYear   Int      @default(2026)
-  isbnOrIssn    String?
-  coverImageUrl String?
-  pdfUrl        String?
-  countrySlug   String?
-  isFeatured    Boolean  @default(false)
-  isDemo        Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  type                  String   @default("REPORT") // BOOK | ARTICLE | REPORT | JOURNAL | PROCEEDINGS
+  titleJson             String
+  abstractJson          String
+  authors               String
+  publishYear           Int      @default(2026)
+  isbnOrIssn            String?
+  coverImageUrl         String?
+  pdfUrl                String?
+  countrySlug           String?
+  translationStatusJson String   @default("{}")
+  isFeatured            Boolean  @default(false)
+  isDemo                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model YouthOpportunity {
-  id                  String   @id @default(cuid())
-  slug                String   @unique
-  category            String   @default("LEADERSHIP") // PROJECT | LEADERSHIP | VOLUNTEERING | STUDENT_MEETUP | ACADEMIC | SCHOLARSHIP
-  titleJson           String
-  summaryJson         String
-  detailsJson         String
-  eligibilityJson     String   @default("{}")
-  deadline            String?
-  verifiedByAuthority Boolean  @default(true)
-  verifierName        String   @default("TDTİM Gençlik Koordinatörlüğü (Demo)")
-  isPublished         Boolean  @default(true)
-  isDemo              Boolean  @default(true)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  category              String   @default("LEADERSHIP") // PROJECT | LEADERSHIP | VOLUNTEERING | STUDENT_MEETUP | ACADEMIC | SCHOLARSHIP
+  titleJson             String
+  summaryJson           String
+  detailsJson           String
+  eligibilityJson       String   @default("{}")
+  deadline              String?
+  verifiedByAuthority   Boolean  @default(true)
+  verifierName          String   @default("TDTİM Gençlik Koordinatörlüğü")
+  translationStatusJson String   @default("{}")
+  isPublished           Boolean  @default(true)
+  isDemo                Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model Partner {
-  id                String   @id @default(cuid())
-  slug              String   @unique
-  type              String   @default("UNIVERSITY") // UNIVERSITY | EDUCATION | PUBLIC | NGO
-  nameJson          String
-  country           String
-  descriptionJson   String
-  logoUrl           String?
-  websiteUrl        String?
-  protocolTitleJson String   @default("{}")
-  protocolDate      String?
-  isVerified        Boolean  @default(true)
-  isDemo            Boolean  @default(true)
-  orderIndex        Int      @default(0)
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  type                  String   @default("UNIVERSITY") // UNIVERSITY | EDUCATION | PUBLIC | NGO
+  nameJson              String
+  country               String
+  descriptionJson       String
+  logoUrl               String?
+  websiteUrl            String?
+  protocolTitleJson     String   @default("{}")
+  protocolDate          String?
+  translationStatusJson String   @default("{}")
+  isVerified            Boolean  @default(true)
+  isDemo                Boolean  @default(false)
+  orderIndex            Int      @default(0)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model GalleryItem {

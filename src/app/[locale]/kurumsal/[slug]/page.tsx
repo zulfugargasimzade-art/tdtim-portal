@@ -70,8 +70,6 @@ export default async function CorporateSubPage({
         eyebrow={dict.nav.corporate}
         title={title}
         subtitle={subtitle}
-        isDemo={page.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.corporate, url: `/${locale}/kurumsal/hakkimizda` },
@@ -120,17 +118,17 @@ export default async function CorporateSubPage({
           {typeof structured.mission === "string" &&
             typeof structured.vision === "string" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="rounded-2xl bg-navy-950 text-white p-8 border border-gold-500/40 space-y-3">
+                <div className="rounded-2xl bg-navy-950 text-white p-7 sm:p-8 border border-gold-500/40 space-y-3">
                   <span className="text-xs font-bold uppercase tracking-widest text-gold-400">
-                    MİSYON / MISSION
+                    {dict.pages.missionLabel}
                   </span>
                   <p className="font-serif text-lg leading-relaxed">
                     {parseLocalized(structured.mission, locale)}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-white p-8 border border-gold-500/40 shadow-sm space-y-3">
+                <div className="rounded-2xl bg-white p-7 sm:p-8 border border-gold-500/40 shadow-sm space-y-3">
                   <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-                    VİZYON / VISION
+                    {dict.pages.visionLabel}
                   </span>
                   <p className="font-serif text-lg text-navy-950 leading-relaxed">
                     {parseLocalized(structured.vision, locale)}

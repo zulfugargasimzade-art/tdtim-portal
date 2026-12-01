@@ -92,8 +92,6 @@ export default async function CountryDetailPage({
             ? dict.statusLabels.OBSERVER
             : dict.statusLabels.MEMBER
         }`}
-        isDemo={country.isDemo}
-        demoTag={dict.brand.demoTag}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.turkicWorld, url: `/${locale}/turk-dunyasi` },
@@ -110,17 +108,17 @@ export default async function CountryDetailPage({
 
         {/* 1. Intro & Verified Education System */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 shadow-sm space-y-3">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 shadow-sm space-y-3">
             <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Ülke Tanıtımı
+              {dict.pages.countryIntroTitle}
             </h2>
             <p className="text-sm sm:text-base text-navy-700 leading-relaxed">
               {parseLocalized(country.introJson, locale)}
             </p>
           </div>
-          <div className="rounded-2xl bg-navy-950 text-white border border-gold-500/35 p-7 shadow-sm space-y-3">
+          <div className="rounded-2xl bg-navy-950 text-white border border-gold-500/35 p-6 sm:p-7 shadow-sm space-y-3">
             <h2 className="font-serif text-2xl font-bold text-gold-400">
-              Eğitim Sistemi (Doğrulanmış Yapı)
+              {dict.pages.countryEducationTitle}
             </h2>
             <p className="text-sm sm:text-base text-ivory-200/85 leading-relaxed">
               {parseLocalized(country.educationSystemJson, locale)}
@@ -130,11 +128,11 @@ export default async function CountryDetailPage({
 
         {/* 2. Universities & Academic Cooperations */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 shadow-sm space-y-4">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-gold-600" />
+              <Building2 className="w-5 h-5 text-gold-600 shrink-0" />
               <h2 className="font-serif text-xl font-bold text-navy-950">
-                Üniversiteler ve Eğitim Kurumları
+                {dict.pages.countryUniversitiesTitle}
               </h2>
             </div>
             <div className="space-y-3">
@@ -155,11 +153,11 @@ export default async function CountryDetailPage({
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-ivory-200 p-7 shadow-sm space-y-4">
+          <div className="rounded-2xl bg-white border border-ivory-200 p-6 sm:p-7 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-              <Handshake className="w-5 h-5 text-gold-600" />
+              <Handshake className="w-5 h-5 text-gold-600 shrink-0" />
               <h2 className="font-serif text-xl font-bold text-navy-950">
-                Akademik İş Birlikleri
+                {dict.pages.countryCooperationsTitle}
               </h2>
             </div>
             <ul className="space-y-2.5">
@@ -179,9 +177,9 @@ export default async function CountryDetailPage({
         {/* 3. Joint Projects */}
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-gold-600" />
+            <Layers className="w-5 h-5 text-gold-600 shrink-0" />
             <h2 className="font-serif text-2xl font-bold text-navy-950">
-              Ortak Eğitim Projeleri
+              {dict.pages.countryJointProjectsTitle}
             </h2>
           </div>
           {relatedProjects.length > 0 ? (

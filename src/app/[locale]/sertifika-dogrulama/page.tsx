@@ -19,8 +19,7 @@ export async function generateMetadata({
     locale,
     path: "/sertifika-dogrulama",
     title: `${dict.nav.verifyCert} — ${dict.brand.acronym}`,
-    description:
-      "TDTİM QR kodlu uluslararası sertifika doğrulama sistemi. Sertifikalar yalnızca yetkili yönetici onayıyla oluşturulur.",
+    description: dict.pages.verifyCertSubtitle,
   });
 }
 
@@ -41,14 +40,14 @@ export default async function VerifyCertificatePage({
       <PageHero
         eyebrow={dict.nav.academy}
         title={dict.nav.verifyCert}
-        subtitle="QR kod veya benzersiz sertifika kodu ile TDTİM tarafından yetkili yönetici onayıyla düzenlenmiş belgeleri anında doğrulayın."
+        subtitle={dict.pages.verifyCertSubtitle}
         breadcrumbs={[
           { name: dict.nav.home, url: `/${locale}` },
           { name: dict.nav.academy, url: `/${locale}/akademi` },
           { name: dict.nav.verifyCert, url: `/${locale}/sertifika-dogrulama` },
         ]}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <CertificateVerifier
           locale={locale}
           dict={dict}
